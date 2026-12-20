@@ -7,7 +7,10 @@
     "imagenUrl": "",
     "imagenesExtra": [],
     "video": null,
-    "herramientas": ["KiCad", "VS Code"],
+    "herramientas": [
+      "KiCad",
+      "VS code"
+    ],
     "detalleLargo": "",
     "linkRepo": "",
     "anio": "",
@@ -20,11 +23,13 @@
     "id": "2",
     "titulo": "Snorlax buda",
     "categoria": "Impresión 3D",
-    "descripcionCorta": "Figura impresa de 10 x 8 cm.",
+    "descripcionCorta": "Figura de anime de tamaño 10x8 cm.",
     "imagenUrl": "",
     "imagenesExtra": [],
     "video": null,
-    "herramientas": ["Blender"],
+    "herramientas": [
+      "Blender"
+    ],
     "detalleLargo": "",
     "linkRepo": "",
     "anio": "",
@@ -35,13 +40,17 @@
   },
   {
     "id": "3",
-    "titulo": "Reloj telemétrico",
+    "titulo": "Reloj telemetrico",
     "categoria": "Integral",
-    "descripcionCorta": "Microcontrolador con un sensor y carcasa impresa en 3D.",
+    "descripcionCorta": "microcontrolador con un sensor e impresion 3d .",
     "imagenUrl": "",
     "imagenesExtra": [],
     "video": null,
-    "herramientas": ["Blender", "KiCad", "VS Code"],
+    "herramientas": [
+      "Blender",
+      "KiCad",
+      "VS code"
+    ],
     "detalleLargo": "",
     "linkRepo": "",
     "anio": "",
