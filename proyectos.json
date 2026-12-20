@@ -1,0 +1,53 @@
+[
+  {
+    "id": "1",
+    "titulo": "CUAASDP",
+    "categoria": "Electrónica",
+    "descripcionCorta": "Sistema con ESP32, servidor web y aplicación móvil.",
+    "imagenUrl": "",
+    "imagenesExtra": [],
+    "video": null,
+    "herramientas": ["KiCad", "VS Code"],
+    "detalleLargo": "",
+    "linkRepo": "",
+    "anio": "",
+    "estado": "",
+    "datos": [],
+    "destacado": false,
+    "orden": 9999
+  },
+  {
+    "id": "2",
+    "titulo": "Snorlax buda",
+    "categoria": "Impresión 3D",
+    "descripcionCorta": "Figura impresa de 10 x 8 cm.",
+    "imagenUrl": "",
+    "imagenesExtra": [],
+    "video": null,
+    "herramientas": ["Blender"],
+    "detalleLargo": "",
+    "linkRepo": "",
+    "anio": "",
+    "estado": "",
+    "datos": [],
+    "destacado": false,
+    "orden": 9999
+  },
+  {
+    "id": "3",
+    "titulo": "Reloj telemétrico",
+    "categoria": "Integral",
+    "descripcionCorta": "Microcontrolador con un sensor y carcasa impresa en 3D.",
+    "imagenUrl": "",
+    "imagenesExtra": [],
+    "video": null,
+    "herramientas": ["Blender", "KiCad", "VS Code"],
+    "detalleLargo": "",
+    "linkRepo": "",
+    "anio": "",
+    "estado": "",
+    "datos": [],
+    "destacado": false,
+    "orden": 9999
+  }
+]

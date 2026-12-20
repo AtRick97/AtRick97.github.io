@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ricardo A. Atense | Impresión 3D y electrónica</title>
+  <meta name="description" content="Proyectos de impresión 3D, electrónica y desarrollos integrales, del modelo CAD al circuito funcionando.">
+  <meta name="theme-color" content="#070d16">
+  <link rel="canonical" href="https://atrick97.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ricardo A. Atense | Impresión 3D y electrónica">
+  <meta property="og:description" content="Proyectos de impresión 3D, electrónica y desarrollos integrales, del modelo CAD al circuito funcionando.">
+  <meta property="og:url" content="https://atrick97.github.io/">
+  <meta property="og:image" content="https://atrick97.github.io/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Ricardo A. Atense",
+    "jobTitle": "Impresión 3D y electrónica",
+    "url": "https://atrick97.github.io/",
+    "sameAs": ["https://github.com/AtRick97", "https://www.linkedin.com/in/tu-usuario"]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#proyectos">Saltar a los proyectos</a>
+
+  <div class="bg-fx" aria-hidden="true">
+    <div class="bg-fx__grid"></div>
+    <div class="bg-fx__glow"></div>
+  </div>
+
+  <nav class="topbar" aria-label="Navegación principal">
+    <div class="container topbar__inner">
+      <a class="topbar__brand" href="#inicio">Ricardo A. Atense</a>
+      <button id="menu-toggle" class="topbar__toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú">
+        <span aria-hidden="true"></span>
+      </button>
+      <ul id="menu-principal" class="topbar__menu">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#sobre-mi">Sobre mí</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header id="inicio" class="hero" tabindex="-1">
+    <div class="container hero__inner">
+      <div>
+        <p class="eyebrow">Portafolio maker</p>
+        <h1 class="hero__title">Ricardo A. Atense</h1>
+        <p class="hero__subtitle">Impresión 3D, electrónica y prototipos integrales. Del modelo CAD al circuito funcionando.</p>
+      </div>
+      <nav class="hero__actions" aria-label="Enlaces principales">
+        <a class="btn btn--primary" href="#contacto">Contactar</a>
+        <!-- Descomentá y completá si tenés CV online:
+        <a class="btn btn--ghost" href="cv.pdf" target="_blank" rel="noopener noreferrer">Descargar CV</a> -->
+        <a class="btn btn--ghost" href="https://github.com/AtRick97" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="btn btn--ghost" href="https://www.linkedin.com/in/tu-usuario" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </nav>
+    </div>
+    <div class="hero__scan" aria-hidden="true"></div>
+  </header>
+
+  <main>
+    <section id="proyectos" class="container main" aria-labelledby="titulo-proyectos">
+      <h2 id="titulo-proyectos" class="section__title">Proyectos</h2>
+
+      <div class="toolbar">
+        <div id="filtros" class="filters" role="group" aria-label="Filtrar por categoría"></div>
+        <div class="toolbar__side">
+          <label class="search">
+            <span class="sr-only">Buscar proyectos</span>
+            <input id="buscador" type="search" placeholder="Buscar por título o herramienta" autocomplete="off">
+          </label>
+          <p id="contador-proyectos" class="counter" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <section id="estado-app" class="status" role="status" aria-live="polite" hidden></section>
+      <section id="grilla-proyectos" class="grid" aria-label="Lista de proyectos"></section>
+    </section>
+
+    <section id="sobre-mi" class="container section" aria-labelledby="titulo-sobre">
+      <h2 id="titulo-sobre" class="section__title">Sobre mí</h2>
+      <div class="about">
+        <!-- Foto opcional: <img class="about__photo" src="img/foto.webp" alt="Foto de Ricardo A. Atense" width="180" height="180" loading="lazy"> -->
+        <div class="about__text">
+          <p>Diseño, imprimo y programo mis propios prototipos. Me interesa que cada proyecto funcione de punta a punta: la pieza, el circuito y el código.</p>
+          <p>Acá reúno los trabajos que más me enseñaron. Cada uno incluye materiales, herramientas y lo que resolví en el camino.</p>
+        </div>
+      </div>
+
+      <div class="skills">
+        <div class="skills__group">
+          <h3 class="skills__title">Diseño y fabricación</h3>
+          <div class="tags"><span class="tag">Fusion 360</span><span class="tag">Impresión 3D FDM</span><span class="tag">Slicing</span><span class="tag">Post-procesado</span></div>
+        </div>
+        <div class="skills__group">
+          <h3 class="skills__title">Electrónica</h3>
+          <div class="tags"><span class="tag">Arduino</span><span class="tag">ESP32</span><span class="tag">KiCad</span><span class="tag">Soldadura</span><span class="tag">Sensores y actuadores</span></div>
+        </div>
+        <div class="skills__group">
+          <h3 class="skills__title">Software</h3>
+          <div class="tags"><span class="tag">C/C++</span><span class="tag">JavaScript</span><span class="tag">Git</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" class="container section" aria-labelledby="titulo-contacto">
+      <h2 id="titulo-contacto" class="section__title">Contacto</h2>
+      <div class="contact">
+        <p class="contact__intro">¿Tenés un proyecto en mente o querés sumarme a uno? Escribime y te respondo por mail.</p>
+        <form id="form-contacto" class="form" novalidate>
+          <div class="form__row">
+            <label class="field">
+              <span>Nombre</span>
+              <input name="nombre" type="text" autocomplete="name" maxlength="80" required>
+            </label>
+            <label class="field">
+              <span>Email</span>
+              <input name="email" type="email" autocomplete="email" maxlength="120" required>
+            </label>
+          </div>
+          <label class="field">
+            <span>Mensaje</span>
+            <textarea name="mensaje" rows="5" maxlength="2000" required></textarea>
+          </label>
+          <div class="hp" aria-hidden="true">
+            <label>No completar<input name="_gotcha" type="text" tabindex="-1" autocomplete="off"></label>
+          </div>
+          <div class="form__actions">
+            <button id="form-enviar" class="btn btn--primary" type="submit">Enviar mensaje</button>
+            <p id="form-estado" class="form__status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="modal-proyecto" class="modal" aria-labelledby="modal-titulo">
+    <button id="modal-cerrar" class="modal__close" type="button" aria-label="Cerrar detalle">&times;</button>
+    <div class="modal__scroll">
+      <div id="modal-media" class="modal__media" hidden>
+        <div id="modal-visor" class="viewer"></div>
+        <div id="modal-miniaturas" class="thumbs" hidden></div>
+      </div>
+      <div class="modal__body">
+        <div class="modal__head">
+          <span id="modal-categoria" class="badge"></span>
+          <span id="modal-estado" class="meta__item" hidden></span>
+          <span id="modal-anio" class="meta__item" hidden></span>
+        </div>
+        <h2 id="modal-titulo" class="modal__title"></h2>
+        <div id="modal-herramientas" class="tags"></div>
+        <div id="modal-detalle" class="modal__text"></div>
+        <dl id="modal-datos" class="specs" hidden></dl>
+        <div class="modal__footer">
+          <a id="modal-link" class="btn btn--primary" href="#" target="_blank" rel="noopener noreferrer" hidden>Ver repositorio o demo</a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>&copy; <span id="anio">2026</span> Ricardo A. Atense</p>
+      <a href="mailto:tu@correo.com">tu@correo.com</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
