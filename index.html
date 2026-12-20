@@ -44,8 +44,8 @@
         <span aria-hidden="true"></span>
       </button>
       <ul id="menu-principal" class="topbar__menu">
-        <li><a href="#proyectos">Proyectos</a></li>
         <li><a href="#sobre-mi">Sobre mí</a></li>
+        <li><a href="#proyectos">Proyectos</a></li>
         <li><a class="topbar__cta" href="#contacto">Contacto</a></li>
       </ul>
     </div>
@@ -75,24 +75,6 @@
   </header>
 
   <main>
-    <section id="proyectos" class="container main" aria-labelledby="titulo-proyectos">
-      <h2 id="titulo-proyectos" class="section__title">Proyectos</h2>
-
-      <div class="toolbar">
-        <div id="filtros" class="filters" role="group" aria-label="Filtrar por categoría"></div>
-        <div class="toolbar__side">
-          <label class="search">
-            <span class="sr-only">Buscar proyectos</span>
-            <input id="buscador" type="search" placeholder="Buscar por título o herramienta" autocomplete="off">
-          </label>
-          <p id="contador-proyectos" class="counter" aria-live="polite"></p>
-        </div>
-      </div>
-
-      <section id="estado-app" class="status" role="status" aria-live="polite" hidden></section>
-      <section id="grilla-proyectos" class="grid" aria-label="Lista de proyectos"></section>
-    </section>
-
     <section id="sobre-mi" class="container section" aria-labelledby="titulo-sobre">
       <h2 id="titulo-sobre" class="section__title">Sobre mí</h2>
       <div class="about">
@@ -117,6 +99,24 @@
           <div class="tags"><span class="tag">C/C++</span><span class="tag">JavaScript</span><span class="tag">Git</span></div>
         </div>
       </div>
+    </section>
+
+    <section id="proyectos" class="container main" aria-labelledby="titulo-proyectos">
+      <h2 id="titulo-proyectos" class="section__title">Proyectos</h2>
+
+      <div class="toolbar">
+        <div id="filtros" class="filters" role="group" aria-label="Filtrar por categoría"></div>
+        <div class="toolbar__side">
+          <label class="search">
+            <span class="sr-only">Buscar proyectos</span>
+            <input id="buscador" type="search" placeholder="Buscar por título o herramienta" autocomplete="off">
+          </label>
+          <p id="contador-proyectos" class="counter" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <section id="estado-app" class="status" role="status" aria-live="polite" hidden></section>
+      <section id="grilla-proyectos" class="grid" aria-label="Lista de proyectos"></section>
     </section>
 
     <section id="contacto" class="container section" aria-labelledby="titulo-contacto">
