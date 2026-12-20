@@ -51,6 +51,7 @@
       leerHash();
       el.buscador.value = state.busqueda;
       initNavegacion();
+      initEfectos();
       bindEventos();
       cargarProyectos();
     }
@@ -111,20 +112,53 @@
       if ('IntersectionObserver' in window) {
         const visor = new IntersectionObserver((entradas) => {
           entradas.forEach((entrada) => {
-            if (entrada.isIntersecting) marcarActiva(entrada.target.id);
+            if (entrada.isIntersecting) marcarActiva(window.scrollY < 60 ? 'inicio' : entrada.target.id);
           });
         }, { rootMargin: '-40% 0px -55% 0px' });
-        secciones.forEach(s => visor.observe(s));
+        [document.getElementById('inicio')].concat(secciones).forEach(s => visor.observe(s));
       }
 
       // Al llegar al final de la página, la última sección queda activa aunque sea corta
       window.addEventListener('scroll', () => {
-        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+        if (window.scrollY < 60) {
+          marcarActiva('inicio'); // arriba de todo no se resalta ninguna sección
+        } else if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
           marcarActiva(secciones[secciones.length - 1].id);
         }
       }, { passive: true });
 
       marcarActiva('inicio');
+    }
+
+    /* ---------- Efectos: progreso de lectura y pausa del encabezado ---------- */
+
+    function initEfectos() {
+      const barra = document.getElementById('progreso');
+      let pendiente = false;
+
+      function actualizarProgreso() {
+        pendiente = false;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const p = max > 0 ? window.scrollY / max : 0;
+        barra.style.transform = 'scaleX(' + Math.min(1, Math.max(0, p)) + ')';
+      }
+
+      window.addEventListener('scroll', () => {
+        if (!pendiente) {
+          pendiente = true;
+          requestAnimationFrame(actualizarProgreso);
+        }
+      }, { passive: true });
+      window.addEventListener('resize', actualizarProgreso);
+      actualizarProgreso();
+
+      // Las animaciones del encabezado se detienen cuando no está a la vista
+      const hero = document.getElementById('inicio');
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver((entradas) => {
+          hero.classList.toggle('is-paused', !entradas[0].isIntersecting);
+        }).observe(hero);
+      }
     }
 
     /* ---------- Eventos ---------- */

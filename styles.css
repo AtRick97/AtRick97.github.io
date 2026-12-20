@@ -85,35 +85,22 @@
 
   .bg-fx__grid {
     position: absolute;
-    inset: -96px;
+    inset: 0;
     background-image:
-      linear-gradient(rgba(0, 216, 255, 0.12) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(0, 216, 255, 0.12) 1px, transparent 1px);
+      linear-gradient(rgba(0, 216, 255, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 216, 255, 0.07) 1px, transparent 1px);
     background-size: 48px 48px;
-    will-change: transform;
-    animation: moverGrilla 10s linear infinite;
+    -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 75%);
+    mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 75%);
   }
 
   .bg-fx__glow {
     position: absolute;
     inset: -25%;
     background:
-      radial-gradient(circle at 20% 20%, rgba(0, 216, 255, 0.26), transparent 42%),
-      radial-gradient(circle at 80% 30%, rgba(59, 130, 246, 0.22), transparent 45%),
-      radial-gradient(circle at 50% 85%, rgba(14, 165, 233, 0.16), transparent 48%);
+      radial-gradient(circle at 20% 15%, rgba(0, 216, 255, 0.2), transparent 42%),
+      radial-gradient(circle at 80% 25%, rgba(59, 130, 246, 0.16), transparent 45%);
     filter: blur(42px);
-    will-change: transform, opacity;
-    animation: respirarFondo 7s ease-in-out infinite alternate;
-  }
-
-  @keyframes moverGrilla {
-    0% { transform: translate3d(0, 0, 0); }
-    100% { transform: translate3d(48px, 48px, 0); }
-  }
-
-  @keyframes respirarFondo {
-    0% { transform: scale(1) translate3d(0, 0, 0); opacity: 0.72; }
-    100% { transform: scale(1.14) translate3d(-3%, -2%, 0); opacity: 1; }
   }
 
   .hero,
@@ -141,26 +128,14 @@
     gap: 1.75rem;
   }
 
-  .eyebrow {
-    margin: 0 0 0.5rem;
-    font-size: 0.8rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--accent);
-    text-shadow: 0 0 14px rgba(0, 216, 255, 0.45);
-  }
-
   .hero__title {
     margin: 0;
     font-family: var(--font-display);
     font-size: clamp(2.1rem, 4.5vw, 3.3rem);
     line-height: 1.08;
     letter-spacing: -0.025em;
-    background: linear-gradient(90deg, #ffffff 0%, #7dd3fc 60%, #38bdf8 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: #ffffff;
+    text-shadow: 0 0 42px rgba(0, 216, 255, 0.28);
   }
 
   .hero__subtitle {
@@ -174,44 +149,6 @@
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;
-  }
-
-  .hero__scan {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -1px;
-    height: 6px;
-    overflow: visible;
-    pointer-events: none;
-    z-index: 3;
-  }
-
-  .hero__scan::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, transparent 0%, rgba(0, 216, 255, 0.35) 50%, transparent 100%);
-  }
-
-  .hero__scan::after {
-    content: "";
-    position: absolute;
-    top: -3px;
-    left: 0;
-    width: 55%;
-    height: 12px;
-    border-radius: 999px;
-    background: linear-gradient(90deg, transparent 0%, #00e5ff 25%, #ffffff 50%, #00e5ff 75%, transparent 100%);
-    box-shadow: 0 0 10px #00e5ff, 0 0 24px #00d8ff, 0 0 48px rgba(0, 216, 255, 0.85);
-    filter: brightness(1.25);
-    animation: pulsoHero 2.2s ease-in-out infinite;
-  }
-
-  @keyframes pulsoHero {
-    0% { transform: translateX(-110%); opacity: 0.7; }
-    50% { opacity: 1; }
-    100% { transform: translateX(200%); opacity: 0.7; }
   }
 
   /* Botones */
@@ -865,13 +802,214 @@
     .topbar__menu a { padding: 0.75rem 0.9rem; font-size: 1rem; }
   }
 
-  /* Móvil: fondo estático y sin desenfoque costoso */
+  /* Encabezado: ondas de osciloscopio y pulso */
+  .hero__inner { position: relative; z-index: 2; }
+
+  .hero__waves {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  }
+
+  .wave {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 200%;
+    height: 100%;
+    animation: onda 32s linear infinite;
+    will-change: transform;
+  }
+
+  .wave--2 { animation-duration: 21s; animation-direction: reverse; }
+  .wave--3 { animation-duration: 46s; }
+
+  @keyframes onda {
+    to { transform: translateX(-50%); }
+  }
+
+  .pulse {
+    position: absolute;
+    right: 9%;
+    top: 38%;
+    width: 0;
+    height: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .pulse::after {
+    content: "";
+    position: absolute;
+    left: -3px;
+    top: -3px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent);
+  }
+
+  .pulse__ring {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 216, 255, 0.55);
+    transform: translate(-50%, -50%) scale(0.05);
+    opacity: 0;
+    animation: anillo 7s ease-out infinite;
+  }
+
+  .pulse__ring:nth-child(2) { animation-delay: 0.9s; }
+  .pulse__ring:nth-child(3) { animation-delay: 1.8s; }
+
+  @keyframes anillo {
+    0% { transform: translate(-50%, -50%) scale(0.05); opacity: 0; }
+    6% { opacity: 0.75; }
+    42% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+    100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+  }
+
+  /* Indicador LED */
+  .status-led {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0 0 0.9rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: #67e8f9;
+  }
+
+  .led {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 10px var(--accent);
+    animation: latido 2.2s ease-in-out infinite;
+  }
+
+  @keyframes latido {
+    0%, 100% { opacity: 1; box-shadow: 0 0 10px var(--accent); }
+    50% { opacity: 0.4; box-shadow: 0 0 3px var(--accent); }
+  }
+
+  /* Se pausa todo lo animado del encabezado cuando no se ve */
+  .hero.is-paused .wave,
+  .hero.is-paused .pulse__ring,
+  .hero.is-paused .led { animation-play-state: paused; }
+
+  /* Menú: Contacto como botón y barra de progreso */
+  .topbar__menu a.topbar__cta {
+    margin-left: 0.4rem;
+    border: 1px solid rgba(0, 216, 255, 0.55);
+    color: var(--accent);
+  }
+
+  .topbar__menu a.topbar__cta:hover,
+  .topbar__menu a.topbar__cta[aria-current="true"] {
+    background: var(--accent);
+    color: #04101c;
+    box-shadow: 0 0 18px rgba(0, 216, 255, 0.45);
+  }
+
+  .progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    pointer-events: none;
+  }
+
+  #progreso {
+    display: block;
+    height: 100%;
+    transform-origin: left center;
+    transform: scaleX(0);
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    box-shadow: 0 0 10px var(--accent);
+  }
+
+  /* Títulos de sección con pista de circuito */
+  .section__title {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .section__title::after {
+    content: "";
+    flex: 1;
+    max-width: 260px;
+    height: 7px;
+    background:
+      radial-gradient(circle 3px at calc(100% - 3px) 50%, var(--accent) 95%, transparent 100%) no-repeat,
+      linear-gradient(90deg, rgba(0, 216, 255, 0.6), rgba(0, 216, 255, 0.1)) center / 100% 1px no-repeat;
+  }
+
+  /* Tarjetas: luz que recorre el borde al pasar el mouse */
+  @property --ang {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+  }
+
+  .card { position: relative; }
+
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    padding: 1px;
+    border-radius: inherit;
+    pointer-events: none;
+    background: conic-gradient(from var(--ang), transparent 0%, transparent 70%, var(--accent) 92%, #ffffff 97%, transparent 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .card:hover::before {
+    opacity: 1;
+    animation: girarBorde 2.6s linear infinite;
+  }
+
+  @keyframes girarBorde {
+    to { --ang: 360deg; }
+  }
+
+  .card--skeleton::before { display: none; }
+
+  /* Datos técnicos en monoespaciada y foco con resplandor */
+  .specs dd,
+  .meta__item { font-family: var(--font-mono); }
+  .specs dd { font-size: 0.85rem; font-weight: 500; }
+
+  .btn:focus-visible,
+  .filter-btn:focus-visible,
+  .card__btn:focus-visible,
+  .topbar__menu a:focus-visible { box-shadow: 0 0 0 4px rgba(0, 216, 255, 0.25); }
+
+  /* Móvil: ondas quietas, sin pulso y sin desenfoque costoso */
   @media (max-width: 720px) {
     :root { --surface: rgba(13, 24, 38, 0.92); }
 
-    .bg-fx__grid,
-    .bg-fx__glow { animation: none; }
-
+    .wave { animation: none; top: auto; bottom: 0; height: 42%; }
+    .hero__waves { opacity: 0.7; }
+    .pulse { display: none; }
     .bg-fx__glow { filter: blur(28px); opacity: 0.8; }
 
     .hero,
@@ -886,20 +1024,25 @@
     .search input { min-width: 0; width: 100%; }
     .search { flex: 1 1 100%; }
     .modal__body { padding: 1.2rem; }
+    .topbar__menu a.topbar__cta { margin-left: 0; text-align: center; }
   }
 
-  /* Menos movimiento: apaga todo lo animado */
+  /* Menos movimiento: ondas quietas, sin pulso ni destellos */
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
 
-    .bg-fx__grid,
-    .bg-fx__glow,
-    .skeleton { animation: none; }
+    .skeleton,
+    .wave,
+    .led { animation: none; }
 
-    .hero__scan::after { animation: none; transform: translateX(45%); }
+    .pulse { display: none; }
+    .card:hover::before { animation: none; }
 
     .card,
-    .card__media img { transition: none; }
+    .card__media img,
+    .topbar__toggle span,
+    .topbar__toggle span::before,
+    .topbar__toggle span::after { transition: none; }
 
     .card.reveal:not(.is-visible) { opacity: 1; transform: none; }
     .card:hover { transform: none; }
