@@ -9,11 +9,12 @@
     "video": null,
     "herramientas": [
       "KiCad",
-      "VS code"
+      "VS code",
+      "Android Studio"
     ],
     "detalleLargo": "",
     "linkRepo": "",
-    "anio": "",
+    "anio": "2025",
     "estado": "",
     "datos": [],
     "destacado": false,
@@ -32,7 +33,7 @@
     ],
     "detalleLargo": "",
     "linkRepo": "",
-    "anio": "",
+    "anio": "2026",
     "estado": "",
     "datos": [],
     "destacado": false,
@@ -53,7 +54,46 @@
     ],
     "detalleLargo": "",
     "linkRepo": "",
-    "anio": "",
+    "anio": "2026",
+    "estado": "",
+    "datos": [],
+    "destacado": false,
+    "orden": 9999
+  },
+  {
+    "id": "4",
+    "titulo": "Llaveros",
+    "categoria": "Impresión 3D",
+    "descripcionCorta": "Distintos tipos de llaveros",
+    "imagenUrl": "",
+    "imagenesExtra": [],
+    "video": null,
+    "herramientas": [
+      "Blender",
+      "OrcaSlicer"
+    ],
+    "detalleLargo": "",
+    "linkRepo": "",
+    "anio": "2026",
+    "estado": "",
+    "datos": [],
+    "destacado": false,
+    "orden": 9999
+  },
+  {
+    "id": "5",
+    "titulo": "Gabinete SHT3X",
+    "categoria": "Impresión 3D",
+    "descripcionCorta": "Gabinete con rejillas, con ubicacion especifica para el sensor",
+    "imagenUrl": "",
+    "imagenesExtra": [],
+    "video": null,
+    "herramientas": [
+      "Blender"
+    ],
+    "detalleLargo": "",
+    "linkRepo": "",
+    "anio": "2026",
     "estado": "",
     "datos": [],
     "destacado": false,
