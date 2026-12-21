@@ -4,12 +4,12 @@
     "titulo": "CUAASDP v2.0",
     "categoria": "Integral",
     "descripcionCorta": "Equipo que rota, respalda y protege hasta 3 aires acondicionados de una sala de datos, con app Android y monitoreo remoto.",
-    "imagenUrl": "img/cuaasdp/cuaasdp-placa.webp",
+    "imagenUrl": "Img/cuaasdp/cuaasdp-placa.webp",
     "imagenesExtra": [
-      "img/cuaasdp/cuaasdp-gabinete.webp",
-      "img/cuaasdp/cuaasdp-diagrama.webp",
-      "img/cuaasdp/cuaasdp-app-inicio.webp",
-      "img/cuaasdp/cuaasdp-tablero-servidor.webp"
+      "Img/cuaasdp/cuaasdp-gabinete.webp",
+      "Img/cuaasdp/cuaasdp-diagrama.webp",
+      "Img/cuaasdp/cuaasdp-app-inicio.webp",
+      "Img/cuaasdp/cuaasdp-tablero-servidor.webp"
     ],
     "video": null,
     "herramientas": [
