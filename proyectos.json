@@ -1,24 +1,55 @@
 [
   {
     "id": "1",
-    "titulo": "CUAASDP",
-    "categoria": "Electrónica",
-    "descripcionCorta": "Sistema con ESP32, servidor web y aplicación móvil.",
-    "imagenUrl": "",
-    "imagenesExtra": [],
+    "titulo": "CUAASDP v2.0",
+    "categoria": "Integral",
+    "descripcionCorta": "Equipo que rota, respalda y protege hasta 3 aires acondicionados de una sala de datos, con app Android y monitoreo remoto.",
+    "imagenUrl": "img/cuaasdp/cuaasdp-placa.webp",
+    "imagenesExtra": [
+      "img/cuaasdp/cuaasdp-gabinete.webp",
+      "img/cuaasdp/cuaasdp-diagrama.webp",
+      "img/cuaasdp/cuaasdp-app-inicio.webp",
+      "img/cuaasdp/cuaasdp-tablero-servidor.webp"
+    ],
     "video": null,
     "herramientas": [
+      "ESP32",
       "KiCad",
-      "VS code",
-      "Android Studio"
+      "VS Code",
+      "Android"
     ],
-    "detalleLargo": "",
+    "detalleLargo": "Las salas de datos chicas dependen de la climatización: si un aire falla, se calientan los servidores. Manejar a mano varios aires de distintas marcas consume tiempo, y las protecciones comunes actúan recién cuando la falla ya ocurrió. \n\nEl CUAASDP reúne en un gabinete IP65 la rotación de hasta tres aires, el respaldo automático ante fallas o calor excesivo, la medición de tensión y corriente de cada aire, de temperatura y de humedad de la sala, y la protección eléctrica: corta ante tensión fuera de rango, falta de suministro o sobrecorriente. Es universal: aprende los códigos del control remoto original de cada aire, así que funciona con cualquier marca. \n\nUn microcontrolador coordina sensores, secuenciador y comunicaciones. La medición usa transformadores que aíslan la electrónica de la red de 220 V, y un optoacoplador separa el control de la potencia en cada canal. El equipo se conecta por Wi-Fi, Ethernet o 4G opcional, se configura por Bluetooth con PIN desde una app Android y envía los datos a un servidor con tableros, historial y alertas por e-mail y notificaciones push.\n\nEn los ensayos, tensión y corriente coincidieron con un multímetro patrón en un 99,5 % y un 99,7 %, y la temperatura tuvo una exactitud de 99,6 %. Cada unidad se calibra y ensaya en banco antes de entregarse.",
     "linkRepo": "",
-    "anio": "2025",
-    "estado": "",
-    "datos": [],
-    "destacado": false,
-    "orden": 9999
+    "anio": "2026",
+    "estado": "Terminado",
+    "datos": [
+      {
+        "clave": "Aires controlados",
+        "valor": "hasta 3, por contactor o salida directa"
+      },
+      {
+        "clave": "Medición eléctrica",
+        "valor": "0 a 260 VCA y 0 a 10 A por canal"
+      },
+      {
+        "clave": "Conectividad",
+        "valor": "Wi-Fi, Ethernet, Bluetooth y 4G opcional"
+      },
+      {
+        "clave": "Alimentación",
+        "valor": "220 VCA / 50 Hz"
+      },
+      {
+        "clave": "Gabinete",
+        "valor": "IP65 de 300 × 300 × 150 mm"
+      },
+      {
+        "clave": "Exactitud en ensayos",
+        "valor": "99,5 % tensión y 99,7 % corriente"
+      }
+    ],
+    "destacado": true,
+    "orden": 1
   },
   {
     "id": "2",
