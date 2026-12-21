@@ -526,12 +526,23 @@
 
   .viewer {
     height: min(380px, 50vh);
-    display: grid;
-    place-items: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
     background: #060b12;
   }
 
-  .viewer img,
+  /* Las imágenes se ajustan al visor (verticales u horizontales) sin desbordarlo */
+  .viewer img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+
   .viewer video,
   .viewer iframe {
     width: 100%;
