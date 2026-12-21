@@ -37,6 +37,9 @@
   /* overflow-x solo en html: si va también en body, la barra fija (sticky) deja de funcionar */
   html { overflow-x: hidden; }
 
+  /* Lo marcado como oculto debe ocultarse siempre, aunque la clase defina su propio display */
+  [hidden] { display: none !important; }
+
   img { display: block; max-width: 100%; }
   a { color: inherit; }
 
@@ -604,6 +607,7 @@
   }
 
   .modal__footer { padding-top: 0.5rem; }
+  .modal__footer:not(:has(a:not([hidden]))) { display: none; }
 
   .specs {
     display: grid;
