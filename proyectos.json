@@ -53,22 +53,62 @@
   },
   {
     "id": "2",
-    "titulo": "Snorlax buda",
-    "categoria": "Impresión 3D",
-    "descripcionCorta": "Figura de anime de tamaño 10x8 cm.",
-    "imagenUrl": "",
-    "imagenesExtra": [],
+    "titulo": "Afinador digital para guitarra",
+    "categoria": "Electrónica",
+    "descripcionCorta": "Afinador cromático con STM32, FreeRTOS y pantalla LCD, que detecta la nota por autocorrelación y envía datos por Bluetooth.",
+    "imagenUrl": "Img/afinador/afinador-equipo.webp",
+    "imagenesExtra": [
+      "Img/afinador/afinador-placa.webp",
+      "Img/afinador/afinador-diagrama.webp",
+      "Img/afinador/afinador-autocorrelacion.webp",
+      "Img/afinador/afinador-filtro.webp"
+    ],
     "video": null,
     "herramientas": [
-      "Blender"
+      "STM32",
+      "FreeRTOS",
+      "KiCad"
     ],
-    "detalleLargo": "",
+    "detalleLargo": "Un afinador es, en el fondo, un medidor de frecuencias. El desafío de este proyecto fue que la señal de una guitarra es muy rica en armónicos y su frecuencia fundamental ni siquiera es la de mayor amplitud, así que ni el cruce por cero ni mirar el espectro daban buenos resultados con un microcontrolador chico.\n\nElegimos la autocorrelación: en lugar de medir frecuencia, mide períodos. Compara la señal con una copia desplazada de sí misma y los picos del resultado marcan el período fundamental, ignorando los armónicos. Necesita pocas muestras y mucho menos procesamiento que una FFT, lo que encaja con un STM32F103 de bajo costo.\n\nLa señal de la guitarra pasa por un amplificador operacional de bajo ruido que filtra de 50 Hz a 1 kHz, la amplifica levemente y la monta sobre 1,65 V para evitar recortes. El conversor analógico-digital muestrea a 16 kHz y guarda 512 muestras por acceso directo a memoria. Para ahorrar memoria, el pico se busca mientras la señal se procesa. Todo el software corre sobre FreeRTOS, con tareas, interrupciones, semáforos y colas de mensajes.\n\nEl display LCD muestra la nota en cifrado americano, la octava y una barra que indica cuánto se aleja de la afinación, así que funciona como afinador cromático. Por Bluetooth, el equipo también envía a un celular la frecuencia y el período medidos. Además diseñamos en KiCad el circuito impreso, pensando en poder fabricarlo y comercializarlo.",
     "linkRepo": "",
-    "anio": "2026",
-    "estado": "",
-    "datos": [],
+    "anio": "2022",
+    "estado": "Terminado",
+    "datos": [
+      {
+        "clave": "Microcontrolador",
+        "valor": "STM32F103 (Cortex-M3, 32 bits)"
+      },
+      {
+        "clave": "Detección de tono",
+        "valor": "autocorrelación"
+      },
+      {
+        "clave": "Muestreo",
+        "valor": "16 kHz, 512 muestras"
+      },
+      {
+        "clave": "Filtro de entrada",
+        "valor": "pasabanda de 50 Hz a 1 kHz"
+      },
+      {
+        "clave": "Referencia",
+        "valor": "A4 = 440 Hz"
+      },
+      {
+        "clave": "Interfaz",
+        "valor": "LCD por I²C y Bluetooth HC-05"
+      },
+      {
+        "clave": "Sistema operativo",
+        "valor": "FreeRTOS"
+      },
+      {
+        "clave": "Alimentación",
+        "valor": "9 V DC con reguladores de 5 V y 3,3 V"
+      }
+    ],
     "destacado": false,
-    "orden": 9999
+    "orden": 2
   },
   {
     "id": "3",
